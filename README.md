@@ -9,7 +9,7 @@
 
 **API e SDK de pagamentos Pix de alta performance, baixa latencia e conciliacao instantanea para fintechs, plataformas, marketplaces e SaaS.**
 
-[Documentacao](https://zalenpay.com.br) • [Painel de Controle](https://zalenpay.com.br/dashboard) • [Suporte](https://discord.gg/zalenpay)
+[Documentacao](https://zalenpay.com) • [Painel de Controle](https://zalenpay.com/dashboard) • [Suporte](https://discord.gg/zalenpay)
 
 </div>
 
@@ -318,9 +318,9 @@ try {
 
 ## Suporte
 
-- **Site:** [zalenpay.com.br](https://zalenpay.com.br)
+- **Site:** [zalenpay.com](https://zalenpay.com)
 - **Discord:** [discord.gg/zalenpay](https://discord.gg/zalenpay)
-- **E-mail:** [suporte@zalenpay.com.br](mailto:suporte@zalenpay.com.br)
+- **E-mail:** [suporte@zalenpay.com](mailto:suporte@zalenpay.com)
 
 ---
 
