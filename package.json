@@ -1,0 +1,43 @@
+{
+  "name": "zalenpay",
+  "version": "1.0.3",
+  "description": "SDK Oficial da ZalenPay - API de Pagamentos Pix de Alta Performance e Baixa Latência",
+  "main": "dist/index.js",
+  "module": "dist/index.mjs",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc && node build_mjs.cjs",
+    "test": "node examples/quickstart.js"
+  },
+  "keywords": [
+    "zalenpay",
+    "pix",
+    "gateway",
+    "gateaway",
+    "pagamentos",
+    "pagamento",
+    "split",
+    "sdk",
+    "oauth",
+    "fintech",
+    "api"
+  ],
+  "author": "ZalenPay LTDA",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^22.7.5",
+    "typescript": "^5.6.3"
+  }
+}
