@@ -66,4 +66,12 @@ export class ChargesResource {
   async simulatePayment(id: string): Promise<{ success: boolean; message: string; charge: ChargeResponse }> {
     return this.http.post<{ success: boolean; message: string; charge: ChargeResponse }>(`/sandbox/charges/${id}/pay`);
   }
+
+  /**
+   * Obtém o comprovante de operação Pix detalhado com autenticação bancária.
+   * @param id ID ou TXID da cobrança
+   */
+  async getReceipt(id: string): Promise<any> {
+    return this.http.get<any>(`/v1/charges/${id}/receipt`);
+  }
 }
