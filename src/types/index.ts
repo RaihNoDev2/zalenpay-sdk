@@ -107,10 +107,6 @@ export interface WebhookEvent<T = any> {
   timestamp: string;
 }
 
-// -------------------------------------------------------------
-// Novos Tipos: Validação Pix, Extrato, Métricas e Recebedores
-// -------------------------------------------------------------
-
 export interface ValidatePixKeyParams {
   pix_key: string;
   pix_key_type?: 'cpf' | 'cnpj' | 'email' | 'phone' | 'evp';
@@ -210,4 +206,106 @@ export interface RecipientBalanceResponse {
   available_formatted: string;
   pending_cents: number;
   pending_formatted: string;
+}
+
+// -------------------------------------------------------------
+// Produtos & Checkout Seguro
+// -------------------------------------------------------------
+
+export interface CreateProductParams {
+  title: string;
+  price_cents: number;
+  description?: string;
+  category?: 'digital' | 'physical' | 'service';
+  image_url?: string;
+  stock?: number;
+  delivery_type?: 'instant_content' | 'redirect_url' | 'file_download';
+  delivery_content?: string;
+}
+
+export interface UpdateProductParams {
+  title?: string;
+  price_cents?: number;
+  description?: string;
+  stock?: number;
+  status?: 'active' | 'inactive';
+  delivery_type?: 'instant_content' | 'redirect_url' | 'file_download';
+  delivery_content?: string;
+  image_url?: string;
+}
+
+export interface ProductResponse {
+  id: string;
+  title: string;
+  description: string | null;
+  price_cents: number;
+  price_formatted: string;
+  category: string;
+  image_url: string | null;
+  stock: number;
+  delivery_type: string;
+  delivery_content?: string;
+  status: string;
+  created_at: string;
+}
+
+export interface PaginatedProductsResponse {
+  success: boolean;
+  data: ProductResponse[];
+  pagination: {
+    page: number;
+    limit: number;
+    total_items: number;
+    total_pages: number;
+    has_next_page: boolean;
+    has_prev_page: boolean;
+  };
+}
+
+export interface CheckoutPayParams {
+  product_id: string;
+  customer_name: string;
+  customer_email: string;
+  customer_cpf?: string;
+  customer_phone?: string;
+}
+
+export interface CheckoutPayResponse {
+  success: boolean;
+  data: {
+    order_id: string;
+    charge_id: string;
+    status: string;
+    product: {
+      id: string;
+      title: string;
+      amount_cents: number;
+      amount_formatted: string;
+    };
+    pix: {
+      copy_paste: string;
+      qr_code_url: string;
+      expires_at: string;
+      expires_in_seconds: number;
+    };
+  };
+}
+
+export interface OrderStatusResponse {
+  success: boolean;
+  data: {
+    order_id: string;
+    status: 'pending' | 'completed' | 'expired';
+    delivered: boolean;
+    paid_at?: string;
+    product: {
+      title: string;
+      delivery_type: string;
+    };
+    delivery: {
+      type: string;
+      content: string;
+      delivered_at: string;
+    } | null;
+  };
 }

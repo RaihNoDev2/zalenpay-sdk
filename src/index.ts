@@ -6,6 +6,7 @@ import { WebhooksHelper } from './resources/webhooks';
 import { PixResource } from './resources/pix';
 import { StatementResource } from './resources/statement';
 import { RecipientsResource } from './resources/recipients';
+import { ProductsResource, CheckoutResource } from './resources/products';
 import { ZalenPayConfig } from './types';
 
 export class ZalenPay {
@@ -16,6 +17,8 @@ export class ZalenPay {
   public pix: PixResource;
   public statement: StatementResource;
   public recipients: RecipientsResource;
+  public products: ProductsResource;
+  public checkout: CheckoutResource;
 
   private http: HttpClient;
 
@@ -30,9 +33,11 @@ export class ZalenPay {
    *   apiKey: "zp_sec_live_abcdef123456789"
    * });
    * 
-   * const charge = await zp.charges.create({
-   *   amount_cents: 1500, // R$ 15,00
-   *   description: "Pedido #1234"
+   * const product = await zp.products.create({
+   *   title: "Curso Avançado de TypeScript",
+   *   price_cents: 9700, // R$ 97,00
+   *   delivery_type: "instant_content",
+   *   delivery_content: "https://minhaescola.com/acesso-secreto"
    * });
    * ```
    */
@@ -49,6 +54,8 @@ export class ZalenPay {
     this.pix = new PixResource(this.http);
     this.statement = new StatementResource(this.http);
     this.recipients = new RecipientsResource(this.http);
+    this.products = new ProductsResource(this.http);
+    this.checkout = new CheckoutResource(this.http);
   }
 }
 
